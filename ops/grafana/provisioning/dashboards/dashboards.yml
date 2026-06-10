@@ -1,0 +1,7 @@
+apiVersion: 1
+providers:
+  - name: progressive-delivery
+    folder: Platform Engineering
+    type: file
+    options:
+      path: /var/lib/grafana/dashboards

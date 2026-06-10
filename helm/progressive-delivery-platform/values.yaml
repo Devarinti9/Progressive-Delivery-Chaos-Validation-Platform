@@ -1,0 +1,18 @@
+replicaCount: 2
+image:
+  repository: ghcr.io/example/progressive-delivery-platform
+  tag: latest
+  pullPolicy: IfNotPresent
+service:
+  type: ClusterIP
+  port: 8000
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi
+env:
+  APP_ENV: kubernetes
+  DATABASE_URL: sqlite:///./progressive_delivery.db

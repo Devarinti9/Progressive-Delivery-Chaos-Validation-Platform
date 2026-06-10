@@ -1,0 +1,28 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Rollout
+metadata:
+  name: demo-service-bluegreen
+  namespace: progressive-delivery
+spec:
+  replicas: 4
+  selector:
+    matchLabels:
+      app: demo-service-bluegreen
+  template:
+    metadata:
+      labels:
+        app: demo-service-bluegreen
+    spec:
+      containers:
+        - name: demo-service
+          image: ghcr.io/example/demo-service:1.1.0
+          ports:
+            - containerPort: 8080
+  strategy:
+    blueGreen:
+      activeService: demo-service-bluegreen-active
+      previewService: demo-service-bluegreen-preview
+      autoPromotionEnabled: false
+      prePromotionAnalysis:
+        templates:
+          - templateName: demo-service-slo-analysis

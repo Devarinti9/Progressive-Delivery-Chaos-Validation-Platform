@@ -1,0 +1,19 @@
+apiVersion: networking.istio.io/v1beta1
+kind: VirtualService
+metadata:
+  name: demo-service
+  namespace: progressive-delivery
+spec:
+  hosts:
+    - demo-service.example.internal
+  gateways:
+    - demo-service-gateway
+  http:
+    - name: primary
+      route:
+        - destination:
+            host: demo-service-stable
+          weight: 100
+        - destination:
+            host: demo-service-canary
+          weight: 0

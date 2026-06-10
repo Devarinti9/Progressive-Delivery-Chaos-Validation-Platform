@@ -1,0 +1,13 @@
+{
+  "title": "Progressive Delivery Platform",
+  "uid": "progressive-delivery-platform",
+  "schemaVersion": 39,
+  "version": 1,
+  "panels": [
+    {"type": "stat", "title": "Releases Created", "targets": [{"expr": "progressive_delivery_events_total{event=\"release_created\"}"}], "gridPos": {"h": 6, "w": 6, "x": 0, "y": 0}},
+    {"type": "stat", "title": "Automatic Rollbacks", "targets": [{"expr": "progressive_delivery_events_total{event=\"automatic_rollback\"}"}], "gridPos": {"h": 6, "w": 6, "x": 6, "y": 0}},
+    {"type": "stat", "title": "Chaos Experiments Passed", "targets": [{"expr": "progressive_delivery_events_total{event=\"chaos_passed\"}"}], "gridPos": {"h": 6, "w": 6, "x": 12, "y": 0}},
+    {"type": "stat", "title": "Chaos Experiments Failed", "targets": [{"expr": "progressive_delivery_events_total{event=\"chaos_failed\"}"}], "gridPos": {"h": 6, "w": 6, "x": 18, "y": 0}},
+    {"type": "timeseries", "title": "Platform Event Counters", "targets": [{"expr": "progressive_delivery_events_total"}], "gridPos": {"h": 10, "w": 24, "x": 0, "y": 6}}
+  ]
+}

@@ -1,0 +1,27 @@
+groups:
+  - name: progressive-delivery-platform
+    rules:
+      - alert: ProgressiveDeliveryAutomaticRollbackDetected
+        expr: increase(progressive_delivery_events_total{event="automatic_rollback"}[10m]) > 0
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: Automatic rollback detected
+          description: A release analysis triggered an automatic rollback during the last ten minutes.
+      - alert: ProgressiveDeliveryAnalysisFailures
+        expr: increase(progressive_delivery_events_total{event="analysis_failed"}[15m]) >= 2
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: Multiple release analyses failed
+          description: At least two SLO analyses failed during the last fifteen minutes.
+      - alert: ProgressiveDeliveryChaosFailure
+        expr: increase(progressive_delivery_events_total{event="chaos_failed"}[30m]) > 0
+        for: 1m
+        labels:
+          severity: info
+        annotations:
+          summary: Chaos validation reported a failure
+          description: Review the chaos experiment and associated release before promotion.

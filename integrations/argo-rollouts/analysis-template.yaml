@@ -1,0 +1,31 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AnalysisTemplate
+metadata:
+  name: demo-service-slo-analysis
+  namespace: progressive-delivery
+spec:
+  metrics:
+    - name: success-rate
+      interval: 1m
+      count: 3
+      successCondition: result[0] >= 0.97
+      failureLimit: 1
+      provider:
+        prometheus:
+          address: http://prometheus.monitoring.svc.cluster.local:9090
+          query: |
+            sum(rate(http_requests_total{service="demo-service",status!~"5.."}[5m]))
+            /
+            sum(rate(http_requests_total{service="demo-service"}[5m]))
+    - name: p95-latency-ms
+      interval: 1m
+      count: 3
+      successCondition: result[0] <= 450
+      failureLimit: 1
+      provider:
+        prometheus:
+          address: http://prometheus.monitoring.svc.cluster.local:9090
+          query: |
+            histogram_quantile(0.95,
+              sum(rate(http_request_duration_seconds_bucket{service="demo-service"}[5m])) by (le)
+            ) * 1000

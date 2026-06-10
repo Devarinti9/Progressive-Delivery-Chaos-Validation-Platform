@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: progressive-delivery
+  labels:
+    platform.example.com/owner: sre-platform
+    platform.example.com/environment: demo

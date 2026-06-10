@@ -1,0 +1,23 @@
+apiVersion: litmuschaos.io/v1alpha1
+kind: ChaosEngine
+metadata:
+  name: demo-service-network-latency
+  namespace: progressive-delivery
+spec:
+  appinfo:
+    appns: progressive-delivery
+    applabel: app=demo-service
+    appkind: deployment
+  engineState: active
+  chaosServiceAccount: litmus-admin
+  experiments:
+    - name: pod-network-latency
+      spec:
+        components:
+          env:
+            - name: NETWORK_LATENCY
+              value: "250"
+            - name: TOTAL_CHAOS_DURATION
+              value: "60"
+            - name: TARGET_CONTAINER
+              value: demo-service
